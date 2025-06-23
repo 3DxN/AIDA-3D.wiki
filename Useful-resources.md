@@ -24,7 +24,7 @@ Bioformats library for image conversion:
 https://www.openmicroscopy.org/bio-formats/
 
 
-# Image formats:
+## Image formats:
 Paper:OME-Zarr: a cloud-optimized bioimaging file format with international community support. Feb 2023.
 https://www.biorxiv.org/content/10.1101/2023.02.17.528834v1
 
