@@ -1,7 +1,7 @@
 # OME-Zarr issues
 
 OME-Zarr is expected to be the future format for streaming large-scale 3D/4D/5D microscopy data.
-However, tools currently are not very mature.
+However, tools currently apear to be not very mature.
 
 ## OME-Zarr versions
 As of June 2025, there are two relevant versions of OME-Zarr:
