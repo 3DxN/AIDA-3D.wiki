@@ -15,6 +15,7 @@ Bioformats2raw converts any image data readable by the bioformats library into Z
 
 ### [zarrs_tools](https://lib.rs/crates/zarrs_tools)
 Zarrs_tools (implemented in Rust) include tools `zarrs_reencode` and `zarrs_ome` for persisting data into OME-Zarr v0.5.
+Note: There is a [Python wrapper for Zarrs_tools](https://github.com/zarrs/zarrs-python).
 
 The claim that these tools in general can convert output from `bioformats2raw` needs to be confirmed. 
 
