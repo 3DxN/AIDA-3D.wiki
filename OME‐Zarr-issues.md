@@ -63,7 +63,7 @@ BigStitcher can export stitched data to Ome-Zarr. In practice this process works
 ### The [Napari OME-Zarr plugin](https://github.com/ome/napari-ome-zarr) does not support OME-Zarr v0.5!
 
 # OME-Zarr with Python
-To read OME-Zarr v0.5 (which uses Zarr v3) in Python, consider the `ngff-zarr` library. It supports OME-Zarr v0.1 through v0.5 and works seamlessly with Dask arrays for lazy, parallel access.
+To read OME-Zarr v0.5 (which uses Zarr v3) in Python, consider the [`ngff-zarr` library](https://pypi.org/project/ngff-zarr/). It supports OME-Zarr v0.1 through v0.5 and works seamlessly with Dask arrays for lazy, parallel access.
 
 **Install:** `pip install ngff-zarr`
 **Read:**
