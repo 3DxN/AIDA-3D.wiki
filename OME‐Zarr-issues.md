@@ -1,4 +1,4 @@
-# OME-Zarr issues
+# OME-Zarr
 
 OME-Zarr is expected to be the future format for streaming large-scale 3D/4D/5D microscopy data.
 However, tools currently apear to be not very mature.
@@ -8,7 +8,7 @@ As of June 2025, there are two relevant versions of OME-Zarr:
 1) OME-Zarr v0.4 - corresponding to Zarr v2
 2) OME-Zarr v0.5 - corresponding to Zarr v3.
 
-## Tools for processing Ome-Zarr data
+# OME-Zarr data conversion tools
 
 ### [bioformats2raw](https://github.com/glencoesoftware/bioformats2raw)
 Bioformats2raw converts any image data readable by the bioformats library into Zarr v2 format. Zarr v3 is not supported.
@@ -50,6 +50,9 @@ Downsampling layer em from Mag 4-4-2 to Mag 8-8-4 ━━━━━━━━━━
 Downsampling layer em from Mag 8-8-4 to Mag 16-16-8 ━━━━━━━━━━━━━━━━━━ 100% 0:00:01 | 0:00:00
 ```
 
+# OME-Zarr visualisation tools
+
+
 ### [zarrita.js](https://zarrita.dev/) - A JS toolkit for OME-Zarr I/O
 The [claim](https://github.com/manzt/zarrita.js/) that `zarrita.js` can process Zarr v2 and Zarr v3 may not be true. Experiments on 24 June 2025 indicated that only Zarr v3 may be supported.
 
@@ -57,7 +60,7 @@ The [claim](https://github.com/manzt/zarrita.js/) that `zarrita.js` can process 
 BigDataViewer has an option to read Ome-Zarr formatted data. This may be supporting legacy versions only.
 BigStitcher can export stitched data to Ome-Zarr. In practice this process works only for very small data sets, crashing otherwise. A workaround for image stitching may be to output to TIFF and convert to Ome-Zarr with `bioformats2raw`.
 
-
+### The [Napari OME-Zarr plugin](https://github.com/ome/napari-ome-zarr) does not support OME-Zarr v0.5!
 
 
 
