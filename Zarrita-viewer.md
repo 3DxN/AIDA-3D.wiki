@@ -2,11 +2,16 @@
 
 Component for viewing remote Ome-Zarr formatted image data in web front end and providing access to related label images (e.g., segmentation masks) and zarr metadata.
 
-Author: @TheInc3
+Author: @Teinc3
 
 ## Code architecture
 
-TODO: document responsibilities of classes and interaction 
+### Context Providers
+- ZarrStoreContext: Loads a .zarr image to store, and provides array data and metadata information back to the user.
+- Viewer2DDataContext: Context class containing a variety of internal APIs to manipulate the 2D viewer externally.
+
+### Hooks
+- useFrameInitialization: Hook to initialise view state upon data load 
 
 
 ## API
