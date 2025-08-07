@@ -2,31 +2,81 @@
 
 Component for viewing remote Ome-Zarr formatted image data in web front end and providing access to related label images (e.g., segmentation masks) and zarr metadata.
 
+Further documentation of source code is located in `/docs`
+
 Author: @Teinc3
 
 ## Code architecture
 
+The viewer is built around a multi-context React architecture that separates data loading, frame management, and UI interactions:
+
+**Core Philosophy**: Real-time frame extraction from large zarr arrays with automatic caching and performance optimization.
+
 ### Context Providers
-- ZarrStoreContext: Loads a .zarr image to store, and provides array data and metadata information back to the user.
-- Viewer2DDataContext: Context class containing a variety of internal APIs to manipulate the 2D viewer externally.
+- **ZarrStoreContext**: Loads a .zarr image to store, handles OME metadata parsing, and automatically detects Cellpose segmentation data at `labels/Cellpose`. Provides intelligent navigation suggestions for complex zarr structures (plates/wells).
+- **Viewer2DDataContext**: Manages interactive frame selection with real-time data extraction. Handles frame coordinates, size, Z-depth, and provides frame-bound zarr data that updates automatically when parameters change.
 
 ### Hooks
-- useFrameInitialization: Hook to initialise view state upon data load 
+Hooks are used to decouple internal component state from visualization logic:
 
+- **useFrameInitialization**: Hook to initialize view state upon data load, centering the viewer on the dataset
+- **useVivViewer**: Comprehensive hook managing Viv integration, multi-resolution loading, and WebGL rendering
+- **useFrameInteraction**: Handles drag-and-drop frame manipulation with resize handles and bounds validation
+
+### Components
+- **Viewer2D**: Main viewer with Viv-based multi-resolution display and interactive frame overlay
+- **FrameView**: Custom DeckGL view for rendering frame selection with interactive handles (30x30 to 500x500 pixel constraints)
+- **Viewer3D**: Debug interface providing real-time cell analysis and frame statistics
 
 ## API
 
-TODO: document api (by describing/showing how to use it), in particular interfaces to: 
-- set the view to a specified location (x,y,z)
-- access image data from label zarr groups 
-- access metadata stored in zarr.json files
+### Setting View Location
+```tsx
+const { setViewBounds, setZSlice, setTimeSlice } = useViewer2DData()
+
+// Navigate to specific viewport
+setViewBounds({ x1: 1000, y1: 800, x2: 2000, y2: 1600 })
+
+// Navigate Z-stack and time series
+setZSlice(42)
+setTimeSlice(15)
+```
+
+### Accessing Frame-Bound Data
+```tsx
+const { frameBoundCellposeData, frameCenter, frameSize } = useViewer2DData()
+
+// Automatic updates when frame moves/resizes
+if (frameBoundCellposeData) {
+  const [height, width] = frameBoundCellposeData.shape
+  const data = frameBoundCellposeData.data // Uint32Array for Cellpose labels
+  const cellCount = new Set(Array.from(data)).size - 1 // Exclude background
+}
+```
+
+### Accessing Zarr Metadata
+```tsx
+const { omeData, msInfo, cellposeArray } = useZarrStore()
+
+// OME-Zarr metadata
+console.log(omeData.multiscales[0].axes) // Dimension information
+console.log(msInfo.shape) // { x: 4964, y: 4939, z: 692, c: 3, t: 1 }
+console.log(msInfo.channels) // ["DAPI", "GFP", "Cy5"]
+
+// Cellpose segmentation (auto-detected)
+if (cellposeArray) {
+  console.log(cellposeArray.shape) // [692, 4939, 4964] for Z,Y,X
+}
+```
 
 ## Work in progress and future work
 
-TODO: What has not yet been completed. Which tasks have not been tackled - include the pseudo H&E rendering by combining channels https://github.com/3DxN/AIDA-3D/issues/20.
-
+- **Pseudo H&E rendering**: Combining channels for histology-like visualization ([Issue #20](https://github.com/3DxN/AIDA-3D/issues/20))
+- **Multi-channel analysis**: Advanced channel mapping and contrast adjustment
+- **Migration to AIDA-3D**: c.f. ([Issue #24](#24))
 
 ## Known issues
 
-TODO: Describe in sufficient detail known software defects and technical debt. Insert permalinks to code lines in repo as appropriate.
-
+- **Memory usage**: Large frame extractions (>200x200x200) can cause browser memory pressure without proper cleanup
+- **CORS limitations**: Direct zarr access requires proper server CORS headers for remote datasets
+- **Cellpose detection**: Auto-detection assumes specific path structure (`labels/Cellpose`) and may fail on non-standard zarr structures
