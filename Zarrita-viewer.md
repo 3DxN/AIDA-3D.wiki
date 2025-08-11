@@ -83,7 +83,7 @@ Large frame extractions (>200x200x200) can cause browser memory pressure.
 ### Header Configurations
 Browsers, when requesting large number of files over HTTP, may default to using the "OPTIONS" request type to ensure the server can withstand the load, before then fetching the file. Without configuring the required headers, requests are expected to error out, even if CORS headers are enabled server-side.
 
-See the implementation of [https://github.com/3DxN/simple-server/blob/master/server.py](simple server) for the required server headers needed for error-free transmission of files over HTTP protocol.
+See the implementation of [simple server](https://github.com/3DxN/simple-server/blob/master/server.py) for the required server headers needed for error-free transmission of files over HTTP protocol.
 
 ### Cellpose/DataMask detection
 Currently assumes specific path structure (`/labels/Cellpose` as named constant `DEFAULT_LABELS_SEGMENTATION_PATH` in `ZarrStoreContext`). May fail on non-standard Cellpose structures, or if other types of data masks are to be rendered.
