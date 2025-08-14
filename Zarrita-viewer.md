@@ -87,3 +87,11 @@ See the implementation of [simple server](https://github.com/3DxN/simple-server/
 
 ### Cellpose/DataMask detection
 Currently assumes specific path structure (`/labels/Cellpose` as named constant `DEFAULT_LABELS_SEGMENTATION_PATH` in `ZarrStoreContext`). May fail on non-standard Cellpose structures, or if other types of data masks are to be rendered.
+
+### Repeating tiles issue
+Viewer2D when loading certain OME-Zarr files repeats image tiles when higher resolutions. The behaviour is also found in the vizarr viewer, which also uses Viv viewers. Monochannel Cellpose multiscale data, when viewed using vizaar, do not show the same repeating tiles issue. Sample OME-Zarr v0.5 multiscale images from idr.github.io work without the repeating tile problem.
+
+Currently not sure if it is a Viv problem or an image source problem. Apart from webknossos and viv, no other Zarr image viewer supports OME-Zarr v0.5 yet. More testing is required on webknossos to see if the same behaviour occurs. The following shows contingency plans
+
+- If the behaviour is only present in viv: Raise an issue to the viv repository, and wait for a fix. Might take 1-3 months for the latest version to come out, but is way more straightforward than replacing the existing Viv Viewer with another package's viewer.
+- If the behaviour is also present in webknossos: Most likely problem with the image source generation!
