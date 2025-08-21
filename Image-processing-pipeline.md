@@ -71,3 +71,18 @@ label_grp = labels_grp.create_group(label_name)
 
 write_image(label_img, label_grp, axes="zyx")
 ```
+
+It may be desirable to add image-labels (i.e., annotations/attributes to individual segments/labels).
+This can be done (prior to `write_image`) by modifying `label_grp`:
+```
+label_grp.attrs["image-label"] = {
+    "colors": [
+        {"label-value": 1, "rgba": [255, 0, 0, 255]},
+        {"label-value": 2, "rgba": [0, 255, 0, 255]},
+        {"label-value": 3, "rgba": [255, 255, 0, 255]}
+    ]
+}
+```
+The above snippet adds to a file `zarr.json` in the zarr group corresponding to the label map a dictionary mapping from segment (e.g., nucleus) index to an attribute - an rgba value in this example.
+Other properties may include links to `omero:roiId` or `omero:shapeId`.
+
