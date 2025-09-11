@@ -37,3 +37,18 @@ https://github.com/glencoesoftware/bioformats2raw
 
 Image data repository. Can it be used as an image data source?
 https://idr.openmicroscopy.org/
+
+
+## Image viewers
+### Deep zoom viewers:
+Ruby package `dzi-dl` - install with `gem install dzi-dl` (couldn't find gem)
+Rust package `dezoomify-rs`; install with `cargo install dezoomify-rs`
+Online tool (accepts image url): https://dezoomify.ophir.dev
+
+## Image stitching tools
+https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-13-316 https://github.com/abria/TeraStitcher
+
+
+## Data servers
+https://www.npmjs.com/package/http-server
+https://www.npmjs.com/package/pm2
