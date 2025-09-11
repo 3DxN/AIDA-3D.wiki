@@ -40,11 +40,11 @@ If all ok, click create.
 4. Access the server from your local terminal by SSH. To do this, you will need to find the public IP of the server (find it in compute -> instances -> my_instance), and also note the file location of the key file you downloaded earlier. Then the terminal command is:  
 ssh -i <path_to_private_key> ubuntu@<public_ip>
 5. You need to upload a zarr store to host and serve it on port 5500. You can do this for example via the following: 
-5.1. paste the provided [server.py](http://server.py/) into the zarr store folder
-5.2. upload the whole folder via scp. The command should be run in a local terminal (not ssh) and looks as follows:
+5.1. upload the whole zarr store folder via scp. The command should be run in a local terminal (not ssh) and looks as follows:
 ```scp -r -i <path_to_private_key> <path_to_zarr_store_folder> ubuntu@<public_ip>:```
 (This will take a while. Go outside.)
-5.3. Using ssh, navigate to the directory containing [server.py](http://server.py/) on the cloud machine. Run it using python3 [server.py](http://server.py/).
+5.2. Using ssh, navigate into the zarr store directory on the cloud machine.
+5.3. Run npx http-server -p 5500 -a 0.0.0.0 --cors
 5.4. At this stage, check you are able to access the file over the net: paste http:/<public_ip>:5500/ into your browser url field and press enter. Hopefully you will see the following - otherwise, you should retrace your steps.
 <img width="731" height="396" alt="Screenshot From 2025-09-08 12-14-58" src="https://github.com/user-attachments/assets/182535f8-011e-45d0-b4e2-8856a64ed8a8" />
 
@@ -56,18 +56,8 @@ Once this works, stop [server.py](http://server.py/) and instead run the followi
 ```
 sudo apt install npm
 sudo npm install pm2 -g
-pm2 start server.py --name "zarr-server" --interpreter python3
-pm2 startup
+pm2 start npx --name zarr_data_hosting -- http-server -p 5500 -a 0.0.0.0 --cors
 ```
-
-This command will output another command that you **must copy and paste** back into your terminal to execute it. This is a critical step! The output will look something like this:
-
-[PM2] To setup the Startup Script, copy/paste the following command:
-```
-sudo env PATH=$PATH:/home/user/.nvm/versions/node/v18.17.1/bin /home/user/.nvm/versions/node/v18.17.1/lib/node_modules/pm2/bin/pm2 startup systemd -u user --hp /home/user
-```
-
-Run the command that PM2 provides you. Then run `pm2 save`.
-(server will now continue to run when you close the ssh connection).
+(server will now continue to run when you close the ssh connection. Use pm2 startup if you want it to keep running even if the vm restarts).
 
 Great! Now you can go to AIDA-3D and paste in your link when loading zarr data. You can also replace the exampleUrl variable in `src/components/loader/index.tsx` with your shiny new http:/<public_ip>:5500/
