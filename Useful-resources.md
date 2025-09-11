@@ -46,9 +46,10 @@ Rust package `dezoomify-rs`; install with `cargo install dezoomify-rs`
 Online tool (accepts image url): https://dezoomify.ophir.dev
 
 ## Image stitching tools
+TERASTITCHER
 https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-13-316 https://github.com/abria/TeraStitcher
 
 
 ## Data servers
-https://www.npmjs.com/package/http-server
-https://www.npmjs.com/package/pm2
+https://www.npmjs.com/package/http-server (simple)
+https://www.npmjs.com/package/pm2  (tool for running server on detached terminal (background process) - i.e., no tmux or screen required)
