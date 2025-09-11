@@ -52,7 +52,7 @@ ssh -i <path_to_private_key> ubuntu@<public_ip>
 You may need to run some terminal commands to bypass firewalls.
 A server restart seems to fix most issues though (go to oracle cloud, the instance, and in the top right click actions -> reboot). You will have to ssh in again after.
 
-Once this works, stop [server.py](http://server.py/) and instead run the following:
+Once this works, stop the server (ctrl+c) and instead run the following:
 ```
 sudo apt install npm
 sudo npm install pm2 -g
