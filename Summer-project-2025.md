@@ -11,7 +11,7 @@ Scope:
 Update 22 Sept 2025:
 
 Planned fixes:
-- [ ] Change color scheme of 2D view: green->black/white
+- [ ] Change color scheme of 2D view: green->black/white. Fixed in commit 7c7ec16e "made everything grayscale"
 - [ ] Load label-values from zarr store (default). Not required: Writing label-values back to zarr store - file export from UI is sufficient.
 - [ ] Level-of-detail selector for 3D label data (e.g.,Cellpose segmentation). This is to make it possible processing larger physical chunks for the 3D view without having to scale down the 2D view. Note: This requires adjustment of coordinates 
 - [ ] Fix position of indicator plane in 3D view: It should correctly show z-location corresponding to selected z-layer in 2D. Note: This defect was introduced after addition two sliders for z-bound (upper and lower), replacing a single slider for z-selection range symmetric around selected z-layer.
