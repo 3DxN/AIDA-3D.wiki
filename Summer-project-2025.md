@@ -19,7 +19,7 @@ Planned fixes:
 - [ ] Add 'virtual' features: Selector to show elongation and sphericity derived from 3-component vector `axes`.
 - [ ] Show 3D axes with correct length?
 
-- [ ] Fix: After startup: Occasionally error: `Failed to fetch`
+- [ ] Fix: After startup: Occasionally error (displayed in UI): `Failed to fetch`
 
 
 
