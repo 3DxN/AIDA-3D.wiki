@@ -23,6 +23,8 @@ Consider alternative approaches to permit smoothly interacting with more than 40
 2. Check data transfer rate of label data and shape of image chunks (should be 32**3 or 64**3, not 1024**2*1). If this is the limiting factor: Is there an option to stream chunks in parallel, and if so, which adjustments to the server would be required?
 Target: Process min volume of 512**3 voxels with usable (not necessarily smooth) UI.
 
+Update 25/10/25: Updates (and data reload) triggered only after 2D selection box drag complete, resulting in at least four time larger volumes diplayable. 200**3 now possible with substantial lag, but sufficiently good for screenshots.
+
 
 - [x] Fix position of indicator plane in 3D view: It should correctly show z-location corresponding to selected z-layer in 2D. Note: This defect was introduced after addition two sliders for z-bound (upper and lower), replacing a single slider for z-selection range symmetric around selected z-layer.
 
