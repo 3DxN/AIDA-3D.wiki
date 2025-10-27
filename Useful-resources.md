@@ -9,9 +9,11 @@ https://developer.mozilla.org/en-US/docs/Web/JavaScript
 React.js framework:
 https://react.dev/
 
+Typescript cheat sheet for React: https://github.com/typescript-cheatsheets/react#reacttypescript-cheatsheets
+
 ## Dev tools
 
-Book an Git:
+Book on Git:
 https://git-scm.com/
 
 
