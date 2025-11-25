@@ -6,8 +6,12 @@ Learn JavaScript:
 https://eloquentjavascript.net/
 https://developer.mozilla.org/en-US/docs/Web/JavaScript
 
+TypeScript tutorials:
+https://dev.to/zenstack/11-tips-that-help-you-become-a-better-typescript-programmer-4ca1
+
 React.js framework:
 https://react.dev/
+Tutorial: https://www.w3schools.com/REACT/DEFAULT.ASP (Succint intro to JSX and React hooks)
 
 Typescript cheat sheet for React: https://github.com/typescript-cheatsheets/react#reacttypescript-cheatsheets
 
