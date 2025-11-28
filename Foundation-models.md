@@ -1,0 +1,2 @@
+## UNI
+[UNI Towards a General-Purpose Foundation Model for Computational Pathology](https://github.com/mahmoodlab/UNI): https://github.com/mahmoodlab/UNI/blob/main/notebooks/uni_walkthrough.ipynb ; https://huggingface.co/MahmoodLab/UNI2-h
