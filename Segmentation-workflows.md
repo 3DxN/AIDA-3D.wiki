@@ -1,0 +1,1 @@
+## Cellpose2 - Interactive training: https://github.com/jluethi/cellpose-hackaton-liberalilab/blob/main/Cellpose_3D_training_workflow.ipynb
