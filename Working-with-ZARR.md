@@ -1,3 +1,8 @@
+## ZARR tools
+
+- [EuroBioImaging OME-Zarr Tools](https://www.eurobioimaging.eu/image-data-services/tool-development/ome-zarr-tools/) provide batch processes (including HPC/SLURM, Nextflow) for conversion (v0.4 and v0.5) and processing. Repos: [EuBI-Bridge](https://github.com/Euro-BioImaging/EuBI-Bridge), [ome_zarr_pyramid](https://github.com/Euro-BioImaging/ome_zarr_pyramid), [BatchConvert](https://github.com/Euro-BioImaging/BatchConvert)
+
+
 ## Managing ROIs
 
 There are two common ways to represent ROIs in OME-Zarr: as raster label masks or as vector shapes linked via tables. Which you choose depends on whether your ROI is best expressed as pixels (e.g., semantic segmentation) or as geometry (e.g., polygons, rectangles, points).
@@ -122,7 +127,7 @@ If your image uses multiscales, keep ROI coordinates and masks aligned to the in
 
 -    Vector geometries: Keep coordinates in the base pixel space and let viewers transform them, or store a transform in table metadata:
 
-     -   Example transform: an affine matrix mapping pixel-to-world. Include a field like "transform": {"type": "affine", "matrix": [[...],[...],[...]]}.
+     -   Example transform: an affine matrix mapping pixel-to-world. Include a field like `"transform"`: `{"type": "affine", "matrix": [[...],[...],[...]]}`.
 
 
 ### Best practices
@@ -136,3 +141,7 @@ If your image uses multiscales, keep ROI coordinates and masks aligned to the in
 -    Coordinate conventions: Explicitly state pixel coordinate origin (usually upper-left, x→cols, y→rows) and axes order for multidimensional data.
 
 -    Validation: Open the OME-Zarr in napari, MoBIE, or web viewers to confirm ROIs appear as expected.
+
+
+### GUI tools for editing ZARR ROIs:
+- https://github.com/jluethi/napari-ome-zarr-roi-loader
