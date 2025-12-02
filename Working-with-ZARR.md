@@ -1,7 +1,10 @@
 ## ZARR tools
 
-- [EuroBioImaging OME-Zarr Tools](https://www.eurobioimaging.eu/image-data-services/tool-development/ome-zarr-tools/) provide batch processes (including HPC/SLURM, Nextflow) for conversion (v0.4 and v0.5) and processing. Repos: [EuBI-Bridge](https://github.com/Euro-BioImaging/EuBI-Bridge), [ome_zarr_pyramid](https://github.com/Euro-BioImaging/ome_zarr_pyramid), [BatchConvert](https://github.com/Euro-BioImaging/BatchConvert)
+- [EuroBioImaging OME-Zarr Tools](https://www.eurobioimaging.eu/image-data-services/tool-development/ome-zarr-tools/) provide batch processes (including HPC/SLURM, Nextflow) for conversion (v0.4 and v0.5) and processing. Repos: [EuBI-Bridge](https://github.com/Euro-BioImaging/EuBI-Bridge), [ome_zarr_pyramid](https://github.com/Euro-BioImaging/ome_zarr_pyramid), [BatchConvert](https://github.com/Euro-BioImaging/BatchConvert).
 
+- [Ngio - Next Generation file format IO](https://github.com/BioVisionCenter/ngio):
+ngio is a Python library designed to simplify bioimage analysis workflows, offering an intuitive interface for working with OME-Zarr files.
+[Documentation](https://biovisioncenter.github.io/ngio/stable/).
 
 ## Managing ROIs
 
