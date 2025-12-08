@@ -15,7 +15,7 @@ Planned fixes:
 
 - [x] Load label-values from zarr store (default). Not required: Writing label-values back to zarr store - file export from UI is sufficient.
 
-- [ ]      **[HIGH priority]**
+- [x]      **[HIGH priority]**
 
 Level-of-detail selector for 3D label data (e.g.,Cellpose segmentation). This is to make it possible processing larger physical chunks for the 3D view without having to scale down the 2D view. Note: This requires adjustment of coordinates. Issue https://github.com/3DxN/AIDA-3D/issues/50
 Consider alternative approaches to permit smoothly interacting with more than 400k voxels: 
@@ -28,7 +28,7 @@ Update 25/10/25: Updates (and data reload) triggered only after 2D selection box
 
 - [x] Fix position of indicator plane in 3D view: It should correctly show z-location corresponding to selected z-layer in 2D. Note: This defect was introduced after addition two sliders for z-bound (upper and lower), replacing a single slider for z-selection range symmetric around selected z-layer.
 
-- [ ] [LOW priority]
+- [x] [LOW priority]
 
 Add toggle for showing partial meshes (e.g., meshes cut off by viewing frustrum). This is important to permit displaying large structures, e.g., vessels. (If adding a toggle is technically not feasible:) Default to always showing partial meshes.
 Simple fix possible via https://github.com/3DxN/AIDA-3D/blob/40a6e66c3d711f2afc712ab444d595ee99275687/src/components/viewer3D/algorithms/marchingCubes.ts#L153
@@ -46,7 +46,7 @@ Add 'virtual' features: Selector to show elongation and sphericity derived from 
 
 - [ ] Show 3D axes with correct length? [MEDIUM priority. simple to implement (multiply `orientation` vectors with corresponding scalar in `axes` vector) if underlying feature data is correct. Otherwise needs debugging of preprocessing tool generating 'axes' and 'orientation' vectors.
 
-- [ ] Fix: After startup: Occasionally error (displayed in UI): `Failed to fetch`
+- [ ] **[HIGH priority]** Fix: After startup: Occasionally error (displayed in UI): `Failed to fetch`  -- Likely occurs if internet connection slow.
 
 - [ ]      **[HIGH priority]**
 
