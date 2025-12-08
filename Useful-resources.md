@@ -1,4 +1,6 @@
+## SW engineering methology
 
+A git branching model: https://nvie.com/posts/a-successful-git-branching-model/
 
 ## Languages and frameworks
 
