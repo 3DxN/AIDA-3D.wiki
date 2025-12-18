@@ -8,6 +8,8 @@
 ngio is a Python library designed to simplify bioimage analysis workflows, offering an intuitive interface for working with OME-Zarr files.
 [Documentation](https://biovisioncenter.github.io/ngio/stable/).
 
+- [napari OME-Zarr Navigator](https://napari-hub.org/plugins/napari-ome-zarr-navigator.html) - A plugin to browse OME-Zarr plates by conditions and load images, labels and features from ROIs
+
 
 ## Reading/Writing big images with Python/ome-zarr-py
 - [Code examples by Will Moore (2025)](https://github.com/ome/ome-zarr-py/blob/14f407f15205025e45d8288eecf1ca07a0c9e030/docs/source/python.rst#more-writing-examples)
