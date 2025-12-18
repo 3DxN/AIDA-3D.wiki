@@ -6,6 +6,10 @@
 ngio is a Python library designed to simplify bioimage analysis workflows, offering an intuitive interface for working with OME-Zarr files.
 [Documentation](https://biovisioncenter.github.io/ngio/stable/).
 
+
+## Reading/Writing big images with Python/ome-zarr-py
+- [Code examples by Will Moore (2025)](https://github.com/ome/ome-zarr-py/blob/14f407f15205025e45d8288eecf1ca07a0c9e030/docs/source/python.rst#more-writing-examples)
+
 ## Managing ROIs
 
 There are two common ways to represent ROIs in OME-Zarr: as raster label masks or as vector shapes linked via tables. Which you choose depends on whether your ROI is best expressed as pixels (e.g., semantic segmentation) or as geometry (e.g., polygons, rectangles, points).
