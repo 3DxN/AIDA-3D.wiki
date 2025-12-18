@@ -1,5 +1,7 @@
 ## ZARR tools
 
+- [A list of tools with Zarr support](https://ngff.openmicroscopy.org/resources/tools/index.html)
+
 - [EuroBioImaging OME-Zarr Tools](https://www.eurobioimaging.eu/image-data-services/tool-development/ome-zarr-tools/) provide batch processes (including HPC/SLURM, Nextflow) for conversion (v0.4 and v0.5) and processing. Repos: [EuBI-Bridge](https://github.com/Euro-BioImaging/EuBI-Bridge), [ome_zarr_pyramid](https://github.com/Euro-BioImaging/ome_zarr_pyramid), [BatchConvert](https://github.com/Euro-BioImaging/BatchConvert).
 
 - [Ngio - Next Generation file format IO](https://github.com/BioVisionCenter/ngio):
